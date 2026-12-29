@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
+import { canMorph } from "../morph";
 
 const actionClass =
   "inline-flex min-h-11 items-center rounded-lg px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua";
@@ -51,9 +52,8 @@ const ProjectDetails = ({ project, onClose }) => {
     <motion.div
       data-lenis-prevent
       className="fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-black/80"
-      initial={{ opacity: 0 }}
+      initial={canMorph() ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
       <div
@@ -69,9 +69,8 @@ const ProjectDetails = ({ project, onClose }) => {
           aria-labelledby="project-dialog-title"
           className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-[#0a0d20] shadow-2xl shadow-black/60"
           style={{ transformPerspective: 1200 }}
-          initial={{ y: 48, rotateX: 8, scale: 0.97 }}
+          initial={canMorph() ? false : { y: 48, rotateX: 8, scale: 0.97 }}
           animate={{ y: 0, rotateX: 0, scale: 1 }}
-          exit={{ y: 24, scale: 0.98 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
         >
           <button
@@ -89,10 +88,11 @@ const ProjectDetails = ({ project, onClose }) => {
           {image && (
             <img
               src={image}
-              alt={`Screenshot of ${title}`}
-              width={1280}
-              height={720}
-              className="aspect-video w-full border-b border-white/10 object-cover object-top"
+              alt=""
+              style={{ viewTransitionName: "project-image" }}
+              width={1600}
+              height={837}
+              className="aspect-[1734/907] w-full border-b border-white/10 object-cover object-top"
             />
           )}
 

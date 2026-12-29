@@ -1,15 +1,16 @@
 import Counter from "../components/ui/Counter";
-import Reveal from "../components/ui/Reveal";
+import Heading from "../components/ui/Heading";
+import ScrollIn from "../components/ui/ScrollIn";
 import TiltCard from "../components/ui/TiltCard";
 import { achievements } from "../constants/profile";
 
 const Achievements = () => (
   <section className="mt-20 md:mt-30 c-space">
-    <h2 className="text-heading">Achievements</h2>
+    <Heading>Achievements</Heading>
     <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {achievements.map((item, i) => (
         <li key={item.title}>
-          <Reveal delay={i * 0.08} className="h-full">
+          <ScrollIn delay={i * 0.1} className="h-full">
             <TiltCard max={10}>
               <p className="bg-gradient-to-r from-aqua to-lavender bg-clip-text text-4xl font-bold text-transparent">
                 <Counter value={item.value} prefix={item.prefix} suffix={item.suffix} />
@@ -25,7 +26,7 @@ const Achievements = () => (
               </h3>
               <p className="mt-2 subtext">{item.body}</p>
             </TiltCard>
-          </Reveal>
+          </ScrollIn>
         </li>
       ))}
     </ul>

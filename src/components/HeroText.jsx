@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { FlipWords } from "./FlipWords";
 import { scrollToId } from "../scroll";
 
@@ -10,8 +10,17 @@ const enter = (delay) => ({
   transition: { delay, duration: 0.6 },
 });
 
-const HeroText = () => (
-  <div className="z-10 mt-24 text-center md:mt-40 md:text-left lg:px-15">
+const HeroText = () => {
+  const reduced = useReducedMotion();
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 700], [0, 170]);
+  const scale = useTransform(scrollY, [0, 700], [1, 0.88]);
+  const opacity = useTransform(scrollY, [120, 560], [1, 0]);
+  return (
+  <motion.div
+    style={reduced ? undefined : { y, scale, opacity }}
+    className="z-10 mt-24 origin-top text-center md:mt-40 md:origin-top-left md:text-left lg:px-15"
+  >
     <motion.h1 className="text-3xl font-medium md:text-4xl" {...enter(0.3)}>
       Hi, I&apos;m Vishwa Teja
     </motion.h1>
@@ -35,7 +44,8 @@ const HeroText = () => (
     >
       See my work
     </motion.a>
-  </div>
-);
+  </motion.div>
+  );
+};
 
 export default HeroText;

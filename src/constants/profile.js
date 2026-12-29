@@ -5,21 +5,25 @@ export const profile = {
   github: "https://github.com/vishwateja2345",
 };
 
-export const lilly = [
+export const experiences = [
   {
-    title: "Getting agents to talk",
-    body: "I connect Claude to ServiceNow over MCP and A2A, so AI agents can hand work to each other.",
-    image: "/assets/scenes/agents.webp",
-  },
-  {
-    title: "Keeping the agents in line",
-    body: "AI Control Tower is one place to see every agent, manage it and track how productive it is.",
-    image: "/assets/scenes/tower.webp",
-  },
-  {
-    title: "Seeing trouble early",
-    body: "I help build a platform that reads incidents as they stream in and spots problems before they grow.",
-    image: "/assets/scenes/incident.webp",
+    date: "Jul 2026 – Present",
+    title: "Software Engineering Intern",
+    company: "Eli Lilly and Company",
+    contents: [
+      {
+        label: "AI agents",
+        text: "Built an MCP server that gives Claude access to ServiceNow incidents and CMDB data, and worked on A2A so agents can talk to each other.",
+      },
+      {
+        label: "ServiceNow",
+        text: "Built and tested Now Assist agents that assign work, check knowledge articles and review code. Worked on AI Control Tower to manage and track them.",
+      },
+      {
+        label: "Backend",
+        text: "Working with FastAPI, Kafka and PostgreSQL on an AI platform that catches incidents early.",
+      },
+    ],
   },
 ];
 

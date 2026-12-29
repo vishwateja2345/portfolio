@@ -1,5 +1,6 @@
 import CopyEmailButton from "../components/CopyEmailButton";
 import { Particles } from "../components/Particles";
+import Heading from "../components/ui/Heading";
 import Reveal from "../components/ui/Reveal";
 import { profile } from "../constants/profile";
 
@@ -7,7 +8,7 @@ const Contact = () => (
   <section className="relative mt-20 mb-16 md:mt-30 c-space">
     <Particles className="absolute inset-0 -z-10" quantity={50} ease={80} color="#ffffff" />
     <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-6 py-16 text-center">
-      <h2 className="text-heading">Let&apos;s talk</h2>
+      <Heading>{"Let's talk"}</Heading>
       <p className="subtext">
         I&apos;m happy to hear about software engineering roles, backend and AI agent work, or anything on this page you want to
         ask about.

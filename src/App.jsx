@@ -11,8 +11,8 @@ import DeferredSection from "./components/DeferredSection";
 const sections = [
   { id: "about", minHeight: "100vh", Section: lazy(() => import("./sections/About")) },
   { id: "work", minHeight: "100vh", Section: lazy(() => import("./sections/Projects")) },
+  { id: "experience", minHeight: "50vh", Section: lazy(() => import("./sections/Experience")) },
   { id: "certifications", minHeight: "100vh", Section: lazy(() => import("./sections/Certifications")) },
-  { id: "experience", minHeight: "100vh", Section: lazy(() => import("./sections/Experience")) },
   { id: "achievements", minHeight: "50vh", Section: lazy(() => import("./sections/Achievements")) },
   { id: "contact", minHeight: "50vh", Section: lazy(() => import("./sections/Contact")) },
   { id: "footer", minHeight: "4rem", Section: lazy(() => import("./sections/Footer")) },

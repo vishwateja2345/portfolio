@@ -6,25 +6,31 @@ import { scrollToId } from "../scroll";
 const links = [
   { id: "about", label: "About" },
   { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
   { id: "certifications", label: "Certifications" },
-  { id: "experience", label: "Day job" },
   { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];
 
-/** Id of the section currently crossing the middle of the screen. */
+/** Id of the last section whose top has passed the upper third of the screen, or the last link at the page's end. */
 function useActiveSection() {
   const [active, setActive] = useState("");
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    ["home", ...links.map((l) => l.id)].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    const update = () => {
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const passed = links.filter(({ id }) => {
+        const el = document.getElementById(id);
+        return el && el.getBoundingClientRect().top <= window.innerHeight / 3;
+      });
+      setActive((atEnd ? links : passed).at(-1)?.id ?? "");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
   return active;
 }

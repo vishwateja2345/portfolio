@@ -1,9 +1,8 @@
 // Copy here is checked against each project's repository. Figures for the featured six match the resume.
-// category: "ai" | "fullstack" | "systems". Projects without a screenshot use an illustration.
+// category: "ai" | "fullstack" | "systems".
 export const myProjects = [
   {
     id: "au-retrieval-agent",
-    featured: true,
     category: "ai",
     title: "AU Retrieval Agent",
     tagline: "Ask a bank anything, in 13 languages",
@@ -24,7 +23,6 @@ export const myProjects = [
   },
   {
     id: "metronome",
-    featured: true,
     category: "systems",
     title: "Metronome",
     tagline: "A time-series database I wrote in Rust",
@@ -44,7 +42,6 @@ export const myProjects = [
   },
   {
     id: "flagdeck",
-    featured: true,
     category: "fullstack",
     title: "FlagDeck",
     tagline: "Turn features on and off without a deploy",
@@ -65,7 +62,6 @@ export const myProjects = [
   },
   {
     id: "oreon",
-    featured: true,
     category: "ai",
     title: "OREON",
     tagline: "Six AI agents that work out why a machine is failing",
@@ -88,7 +84,6 @@ export const myProjects = [
   },
   {
     id: "graphlens",
-    featured: true,
     category: "ai",
     title: "GraphLens AI",
     tagline: "Ask your data in English, get a graph back",
@@ -110,7 +105,6 @@ export const myProjects = [
   },
   {
     id: "connectfy",
-    featured: true,
     category: "fullstack",
     title: "Connectfy",
     tagline: "Find a language partner, chat and call",
@@ -129,123 +123,6 @@ export const myProjects = [
       github: "https://github.com/vishwateja2345/connectfy",
     },
     image: "/assets/projects/connectfy.webp",
-  },
-  {
-    id: "krikbuzz-live",
-    category: "fullstack",
-    title: "Krikbuzz Live",
-    tagline: "Follow a match, predict the next over",
-    description:
-      "Follow a simulated T20 ball by ball, predict the next over, chat, and ask questions about the match by text or voice.",
-    highlights: [
-      "WebSocket feed that replays every missed ball, in order, after a reconnect",
-      "Scoreboard derived from the stored balls, with the same logic on server and browser",
-      "Match answers computed from stored data; questions the data cannot answer are refused",
-      "Redis pub/sub keeps several server instances in sync",
-      "Installable app with an offline scorecard and wicket notifications",
-    ],
-    techStack: ["TypeScript", "Fastify", "WebSocket", "PostgreSQL", "Redis", "React 19", "PWA", "Docker"],
-    href: {
-      live: "https://krikbuzz-live-2345.onrender.com/",
-      github: "https://github.com/vishwateja2345/Krikbuzz-Live",
-    },
-    image: "/assets/projects/krikbuzz-live.webp",
-  },
-  {
-    id: "mailivox",
-    category: "fullstack",
-    title: "Mailivox",
-    tagline: "Finds the right email and writes the first draft",
-    description:
-      "Finds a company's email pattern, checks addresses over SMTP, drafts personalised emails with Gemini, and stops follow-ups once someone replies.",
-    highlights: [
-      "Company domain discovery from several sources, including MX records",
-      "8-layer email validation, from syntax and MX checks to SMTP and bounce history",
-      "Follow-ups that stay in the same email thread and cancel on reply",
-      "Delivery and bounce tracking through Resend webhooks",
-      "Chrome extension (Manifest V3) for capturing leads",
-    ],
-    techStack: ["React 19", "Express 5", "Prisma", "PostgreSQL", "Gemini", "Resend", "Chrome Extension"],
-    href: {
-      live: "https://mailivox.vercel.app/",
-      github: "https://github.com/vishwateja2345/Mailivox",
-    },
-    image: "/assets/projects/mailivox.webp",
-  },
-  {
-    id: "ticket-booking",
-    category: "fullstack",
-    title: "Ticket Booking System",
-    tagline: "One seat, one booking, no fights",
-    description:
-      "An event booking app with a visual seat map. A Redis lock per seat stops two people from booking the same one.",
-    highlights: [
-      "Per-seat Redis distributed lock around every booking",
-      "Seat map that shows available, booked, and selected seats",
-      "Celery sends confirmation emails in the background",
-      "Admin pages for events, users, and reports",
-      "JWT authentication",
-    ],
-    techStack: ["FastAPI", "PostgreSQL", "Redis", "Celery", "React", "Docker"],
-    href: {
-      live: "https://ticker-booking-app.vercel.app/",
-      github: "https://github.com/vishwateja2345/ticker-booking-app",
-    },
-    image: "/assets/projects/tickets.webp",
-  },
-  {
-    id: "airport-pooling",
-    category: "systems",
-    title: "Airport Ride Pooling",
-    tagline: "Shares airport cabs without silly detours",
-    description:
-      "A FastAPI service that groups airport passengers into shared cabs by distance, seats, luggage, and how much detour each person will accept.",
-    highlights: [
-      "Haversine distance matching with a detour limit per passenger",
-      "Redis lock plus SELECT ... FOR UPDATE SKIP LOCKED for safe concurrent assignment",
-      "Price drops as the cab fills up",
-      "Alembic migrations and tests for pooling, pricing, and ride creation",
-    ],
-    techStack: ["Python", "FastAPI", "PostgreSQL", "Redis", "SQLAlchemy", "Docker"],
-    href: { github: "https://github.com/vishwateja2345/Smart-Airport-Ride-Pooling-Backend" },
-    image: "/assets/projects/pooling.webp",
-  },
-  {
-    id: "resume-matcher",
-    category: "fullstack",
-    title: "Resume Matcher",
-    tagline: "Shows how well a resume fits a job",
-    description:
-      "Compares a resume with a job description and shows which skills match. It uses text matching, not an LLM, so the same input always gives the same score.",
-    highlights: [
-      "PDF upload or pasted text",
-      "Skill extraction with synonyms, stemming, and string similarity",
-      "Match score with a skill-by-skill breakdown",
-      "Past analyses saved in PostgreSQL",
-    ],
-    techStack: ["React", "Node.js", "Express", "PostgreSQL", "natural", "Tailwind CSS"],
-    href: {
-      live: "https://hidani-tech-resume-ats.vercel.app/",
-      github: "https://github.com/vishwateja2345/Resume-ATS",
-    },
-    image: "/assets/projects/resume-matcher.webp",
-  },
-  {
-    id: "rag-document-qa",
-    category: "ai",
-    title: "RAG Document Q&A",
-    tagline: "Ask your PDFs a question",
-    description:
-      "Upload PDFs, ask a question, and get an answer drawn from the most relevant passages, with those passages shown as sources.",
-    highlights: [
-      "Overlapping text chunks embedded with Sentence Transformers",
-      "FAISS vector search, saved to disk between runs",
-      "Prompt that limits answers to the retrieved text",
-      "Works with any OpenAI-compatible API",
-    ],
-    techStack: ["Python", "FastAPI", "FAISS", "Sentence Transformers", "OpenAI API"],
-    href: { github: "https://github.com/vishwateja2345/RAG-Document-Q-A" },
-    image: "/assets/projects/library.webp",
   },
 ];
 
