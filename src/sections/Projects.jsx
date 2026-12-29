@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { myProjects } from "../constants";
 import ProjectCard from "../components/Project";
-import { playSound } from "../lib/sound.js";
+import ProjectStack from "../components/ProjectStack";
 
 // Code-split: the dialog loads when a project is first opened
 const ProjectDetails = lazy(() => import("../components/ProjectDetails"));
@@ -49,7 +49,6 @@ const Projects = () => {
   }, [filter]);
 
   const openProject = useCallback((project) => {
-    playSound("select");
     setSelected(project);
   }, []);
   const closeProject = useCallback(() => setSelected(null), []);
@@ -58,7 +57,6 @@ const Projects = () => {
     <MotionConfig reducedMotion="user">
       <section
         className="relative c-space section-spacing"
-       
         aria-labelledby="projects-heading"
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -93,8 +91,7 @@ const Projects = () => {
               type="button"
               aria-pressed={filter === id}
               onClick={() => {
-                playSound("select");
-                setFilter(id);
+                            setFilter(id);
               }}
               className={`relative cursor-pointer rounded-full px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-aqua ${
                 filter === id
@@ -115,11 +112,7 @@ const Projects = () => {
         </div>
 
         <div className="mt-8">
-          <Grid
-            projects={featured}
-            columns="md:grid-cols-2"
-            onOpen={openProject}
-          />
+          <ProjectStack projects={featured} onOpen={openProject} />
         </div>
 
         {more.length > 0 && (

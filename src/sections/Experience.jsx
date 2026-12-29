@@ -1,67 +1,53 @@
+/* eslint-disable react/prop-types */
 import { useRef } from "react";
-import { motion, useScroll, useSpring } from "motion/react";
-import Reveal from "../components/ui/Reveal";
-import TiltCard from "../components/ui/TiltCard";
-import { education, experience } from "../constants/profile";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useMediaQuery } from "react-responsive";
+import { lilly } from "../constants/profile";
+
+const Scene = ({ scene, className }) => (
+  <figure className={`relative shrink-0 overflow-hidden rounded-3xl ${className}`}>
+    <img src={scene.image} alt="" loading="lazy" className="size-full object-cover" />
+    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary via-primary/75 to-transparent p-6 pt-24 md:p-10 md:pt-36">
+      <h3 className="text-2xl font-bold md:text-4xl">{scene.title}</h3>
+      <p className="mt-2 max-w-xl text-neutral-200 md:text-lg">{scene.body}</p>
+    </figcaption>
+  </figure>
+);
+
+const heading = <h2 className="text-heading">My day job, at Eli Lilly</h2>;
+
+/** Pins to the screen and slides the scenes sideways while the page scrolls down. */
+const Sideways = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // Travel is the track's width beyond the screen: three 70vw scenes, two gaps and the side padding.
+  const x = useTransform(scrollYProgress, [0.05, 0.95], ["0vw", `-${lilly.length * 70 + (lilly.length - 1) * 2 + 16 - 100}vw`]);
+  return (
+    <section ref={ref} className="relative ml-[calc(50%-50vw)] w-screen" style={{ height: `${lilly.length * 100}vh` }}>
+      <div className="sticky top-0 flex h-screen flex-col justify-center gap-8 overflow-hidden pt-14">
+        <div className="px-[8vw]">{heading}</div>
+        <motion.div style={{ x }} className="flex gap-[2vw] px-[8vw]">
+          {lilly.map((scene) => (
+            <Scene key={scene.title} scene={scene} className="h-[66vh] w-[70vw]" />
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+};
 
 const Experience = () => {
-  const track = useRef(null);
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start 70%", "end 60%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-
+  const wide = useMediaQuery({ minWidth: 768 });
+  const reduced = useReducedMotion();
+  if (wide && !reduced) return <Sideways />;
   return (
-    <section className="mt-20 md:mt-30 c-space">
-      <h2 className="text-heading">Experience</h2>
-
-      <Reveal className="mt-12 flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
-        <div>
-          <h3 className="text-2xl font-semibold">{experience.role}</h3>
-          <p className="text-lg text-aqua">{experience.company}</p>
-        </div>
-        <div className="text-neutral-400 md:text-right">
-          <p>{experience.period}</p>
-          <p className="text-sm">{experience.location}</p>
-        </div>
-      </Reveal>
-
-      <div ref={track} className="relative mt-8 pl-8 md:pl-12">
-        <div aria-hidden="true" className="absolute inset-y-0 left-2 w-px bg-white/10 md:left-4" />
-        <motion.div
-          aria-hidden="true"
-          style={{ scaleY }}
-          className="absolute inset-y-0 left-2 w-px origin-top bg-gradient-to-b from-aqua via-lavender to-coral md:left-4"
-        />
-        <ul className="grid gap-4 md:grid-cols-2">
-          {experience.highlights.map((item, i) => (
-            <li key={item.title}>
-              <Reveal delay={(i % 2) * 0.1} className="h-full">
-                <TiltCard>
-                  <h4 className="text-lg font-medium">{item.title}</h4>
-                  <p className="mt-2 subtext">{item.body}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {item.tags.map((tag) => (
-                      <li key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-neutral-300">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </TiltCard>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+    <section className="mt-20 c-space">
+      {heading}
+      <div className="mt-10 grid gap-4">
+        {lilly.map((scene) => (
+          <Scene key={scene.title} scene={scene} className="aspect-[4/5] sm:aspect-video" />
+        ))}
       </div>
-
-      <Reveal className="mt-10 flex flex-col gap-1 rounded-2xl border border-white/10 bg-white/5 p-6 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h3 className="text-lg font-medium">{education.school}</h3>
-          <p className="text-neutral-400">{education.degree}</p>
-        </div>
-        <div className="text-neutral-400 md:text-right">
-          <p>{education.period}</p>
-          <p className="text-sm">{education.detail}</p>
-        </div>
-      </Reveal>
     </section>
   );
 };

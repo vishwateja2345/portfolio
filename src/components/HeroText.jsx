@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { FlipWords } from "./FlipWords";
+import { scrollToId } from "../scroll";
 
 const words = ["AI Agents", "Backend", "Full-Stack", "Cloud"];
 
@@ -25,6 +26,10 @@ const HeroText = () => (
     </motion.p>
     <motion.a
       href="#work"
+      onClick={(event) => {
+        event.preventDefault();
+        scrollToId("work");
+      }}
       className="mt-8 inline-block rounded-full bg-white px-7 py-3 text-sm font-medium text-primary hover-animation"
       {...enter(1.1)}
     >

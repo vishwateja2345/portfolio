@@ -5,78 +5,50 @@ export const profile = {
   github: "https://github.com/vishwateja2345",
 };
 
-export const experience = {
-  role: "Software Engineering Intern",
-  company: "Eli Lilly and Company",
-  period: "Jul 2026 – Present",
-  location: "Hyderabad, India",
-  highlights: [
-    {
-      title: "Proactive incident detection",
-      body: "Contributing to an AI-powered platform that streams ServiceNow incidents through Kafka to LLMs. I work on the FastAPI backend, PostgreSQL storage and Alembic migrations.",
-      tags: ["FastAPI", "Kafka", "PostgreSQL"],
-    },
-    {
-      title: "Claude to ServiceNow over MCP",
-      body: "Built an MCP server that connects Claude to ServiceNow incidents, problems, changes and CMDB, with OAuth2 token refresh and per-request user context.",
-      tags: ["MCP", "Claude", "OAuth2"],
-    },
-    {
-      title: "Agent-to-agent integration",
-      body: "Worked on Agent2Agent (A2A) protocol integration connecting Claude to ServiceNow AI agents, alongside the MCP servers.",
-      tags: ["A2A", "AI Agents"],
-    },
-    {
-      title: "Now Assist AI agents",
-      body: "Built and tested the Work Allocator, KB Quality Checker and Code Review agents with the Fluent SDK and Glide APIs, with access secured by GlideRecordSecure and scoped ACLs.",
-      tags: ["Fluent SDK", "TypeScript", "ServiceNow"],
-    },
-    {
-      title: "AI Control Tower (AICT)",
-      body: "Worked on ServiceNow AI Control Tower, the central hub that keeps an inventory of AI agents, manages and governs them, and tracks their usage and productivity.",
-      tags: ["AICT", "AI Governance"],
-    },
-    {
-      title: "Observability and delivery",
-      body: "Monitored API latency and errors with OpenTelemetry, Prometheus and Grafana, and worked with Docker and GitHub Actions.",
-      tags: ["OpenTelemetry", "Grafana", "Docker"],
-    },
-  ],
-};
-
-export const education = {
-  school: "Institute of Aeronautical Engineering",
-  degree: "B.Tech, Computer Science and Engineering",
-  detail: "CGPA 8.03/10",
-  period: "Nov 2022 – Apr 2026",
-};
+export const lilly = [
+  {
+    title: "Getting agents to talk",
+    body: "I connect Claude to ServiceNow over MCP and A2A, so AI agents can hand work to each other.",
+    image: "/assets/scenes/agents.webp",
+  },
+  {
+    title: "Keeping the agents in line",
+    body: "AI Control Tower is one place to see every agent, manage it and track how productive it is.",
+    image: "/assets/scenes/tower.webp",
+  },
+  {
+    title: "Seeing trouble early",
+    body: "I help build a platform that reads incidents as they stream in and spots problems before they grow.",
+    image: "/assets/scenes/incident.webp",
+  },
+];
 
 export const achievements = [
   {
     value: 1,
     prefix: "#",
     title: "Tata Steel AI Hackathon",
-    body: "Ranked first in Round 1 in a field of 10,000+ candidates with OREON.",
+    body: "First in Round 1, out of 10,000+ people.",
     href: "https://oreon.vercel.app",
   },
   {
     value: 1500,
     suffix: " teams",
-    title: "AUreka Hackathon 2026 finalist",
-    body: "Finalist among 1,500 teams at AU Small Finance Bank's hackathon with AU Retrieval Agent.",
+    title: "AUreka Hackathon",
+    body: "We made the final with AU Retrieval Agent.",
   },
   {
     value: 480,
     suffix: "+",
-    title: "LeetCode problems solved",
-    body: "Data structures and algorithms practice.",
+    title: "LeetCode",
+    body: "Problems solved, and counting.",
     href: "https://leetcode.com/vishwateja2345",
   },
   {
     value: 500,
     suffix: "+",
-    title: "CodeChef problems solved",
-    body: "Plus a 5-star rating on HackerRank in Python and Problem Solving.",
+    title: "CodeChef",
+    body: "Problems solved. Also 5 stars on HackerRank.",
     href: "https://www.codechef.com/users/vishwateja2345",
   },
 ];

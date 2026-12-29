@@ -1,12 +1,12 @@
 // Copy here is checked against each project's repository. Figures for the featured six match the resume.
-// category: "ai" | "fullstack" | "systems". Projects without a screenshot use `cover` for a text cover.
+// category: "ai" | "fullstack" | "systems". Projects without a screenshot use an illustration.
 export const myProjects = [
   {
     id: "au-retrieval-agent",
     featured: true,
     category: "ai",
     title: "AU Retrieval Agent",
-    tagline: "Multilingual source-grounded banking assistant",
+    tagline: "Ask a bank anything, in 13 languages",
     badge: "AUreka Hackathon 2026 Finalist",
     description:
       "A RAG assistant that answers banking questions by text or voice in 13 languages, using 7,669 crawled pages of AU Small Finance Bank's site and citing its sources. I was the primary engineer on a team of four.",
@@ -27,7 +27,7 @@ export const myProjects = [
     featured: true,
     category: "systems",
     title: "Metronome",
-    tagline: "Prometheus-compatible time-series database",
+    tagline: "A time-series database I wrote in Rust",
     badge: "Rust",
     description:
       "A single-node time-series database written in Rust. It ingests 5M+ samples per second over HTTP, answers a subset of PromQL, and lost none of 12M+ acknowledged samples in a crash test.",
@@ -40,14 +40,14 @@ export const myProjects = [
     ],
     techStack: ["Rust", "Tokio", "Axum", "Serde", "proptest", "PromQL", "Go"],
     href: { github: "https://github.com/vishwateja2345/Metronome" },
-    cover: { stat: "5M+", label: "samples per second over HTTP" },
+    image: "/assets/projects/metronome.webp",
   },
   {
     id: "flagdeck",
     featured: true,
     category: "fullstack",
     title: "FlagDeck",
-    tagline: "Feature flag management platform",
+    tagline: "Turn features on and off without a deploy",
     badge: "Java 21 and Spring Boot 3.4",
     description:
       "A LaunchDarkly-inspired platform for boolean and multivariate flags, with separate development, staging, and production configurations, targeted rollouts, and one-click rollback.",
@@ -61,14 +61,14 @@ export const myProjects = [
     ],
     techStack: ["Java 21", "Spring Boot", "Spring Data MongoDB", "React 19", "MongoDB", "JWT", "Gradle", "Vite"],
     href: { github: "https://github.com/vishwateja2345/LaunchDarkly-inspired-Feature-Control-App" },
-    cover: { stat: "3", label: "environments, one approval gate" },
+    image: "/assets/projects/flagdeck.webp",
   },
   {
     id: "oreon",
     featured: true,
     category: "ai",
     title: "OREON",
-    tagline: "Maintenance decision-support platform",
+    tagline: "Six AI agents that work out why a machine is failing",
     badge: "Tata Steel AI Hackathon, #1 in Round 1",
     description:
       "A six-agent LangGraph platform with 8 deterministic engines that diagnoses equipment faults and recommends fixes across 25+ simulated steel-plant assets. The engines make the decisions; the LLM explains them.",
@@ -91,7 +91,7 @@ export const myProjects = [
     featured: true,
     category: "ai",
     title: "GraphLens AI",
-    tagline: "Graph-based data query system",
+    tagline: "Ask your data in English, get a graph back",
     description:
       "A data explorer that uses LLMs (Groq, with Gemini as fallback) to turn plain-English questions into PostgreSQL queries, then shows 5K+ order, delivery, and payment records as connected graphs.",
     highlights: [
@@ -113,7 +113,7 @@ export const myProjects = [
     featured: true,
     category: "fullstack",
     title: "Connectfy",
-    tagline: "Real-time language-exchange app",
+    tagline: "Find a language partner, chat and call",
     badge: "200+ GitHub Stars",
     description:
       "A full-stack language-exchange platform where users find partners, manage friend requests, chat in real time, and join group video calls with screen sharing and recording.",
@@ -134,7 +134,7 @@ export const myProjects = [
     id: "krikbuzz-live",
     category: "fullstack",
     title: "Krikbuzz Live",
-    tagline: "Live cricket scores, predictions and chat",
+    tagline: "Follow a match, predict the next over",
     description:
       "Follow a simulated T20 ball by ball, predict the next over, chat, and ask questions about the match by text or voice.",
     highlights: [
@@ -155,7 +155,7 @@ export const myProjects = [
     id: "mailivox",
     category: "fullstack",
     title: "Mailivox",
-    tagline: "Self-hosted outreach platform",
+    tagline: "Finds the right email and writes the first draft",
     description:
       "Finds a company's email pattern, checks addresses over SMTP, drafts personalised emails with Gemini, and stops follow-ups once someone replies.",
     highlights: [
@@ -176,7 +176,7 @@ export const myProjects = [
     id: "ticket-booking",
     category: "fullstack",
     title: "Ticket Booking System",
-    tagline: "Seat booking without double-booking",
+    tagline: "One seat, one booking, no fights",
     description:
       "An event booking app with a visual seat map. A Redis lock per seat stops two people from booking the same one.",
     highlights: [
@@ -191,13 +191,13 @@ export const myProjects = [
       live: "https://ticker-booking-app.vercel.app/",
       github: "https://github.com/vishwateja2345/ticker-booking-app",
     },
-    cover: { stat: "1 seat", label: "one lock, one booking" },
+    image: "/assets/projects/tickets.webp",
   },
   {
     id: "airport-pooling",
     category: "systems",
     title: "Airport Ride Pooling",
-    tagline: "Shared-cab matching backend",
+    tagline: "Shares airport cabs without silly detours",
     description:
       "A FastAPI service that groups airport passengers into shared cabs by distance, seats, luggage, and how much detour each person will accept.",
     highlights: [
@@ -208,13 +208,13 @@ export const myProjects = [
     ],
     techStack: ["Python", "FastAPI", "PostgreSQL", "Redis", "SQLAlchemy", "Docker"],
     href: { github: "https://github.com/vishwateja2345/Smart-Airport-Ride-Pooling-Backend" },
-    cover: { stat: "Pool", label: "seats, luggage, and detour limits" },
+    image: "/assets/projects/pooling.webp",
   },
   {
     id: "resume-matcher",
     category: "fullstack",
     title: "Resume Matcher",
-    tagline: "Rule-based resume and job matching",
+    tagline: "Shows how well a resume fits a job",
     description:
       "Compares a resume with a job description and shows which skills match. It uses text matching, not an LLM, so the same input always gives the same score.",
     highlights: [
@@ -234,7 +234,7 @@ export const myProjects = [
     id: "rag-document-qa",
     category: "ai",
     title: "RAG Document Q&A",
-    tagline: "Ask questions about your PDFs",
+    tagline: "Ask your PDFs a question",
     description:
       "Upload PDFs, ask a question, and get an answer drawn from the most relevant passages, with those passages shown as sources.",
     highlights: [
@@ -245,7 +245,7 @@ export const myProjects = [
     ],
     techStack: ["Python", "FastAPI", "FAISS", "Sentence Transformers", "OpenAI API"],
     href: { github: "https://github.com/vishwateja2345/RAG-Document-Q-A" },
-    cover: { stat: "PDF", label: "in, sourced answers out" },
+    image: "/assets/projects/library.webp",
   },
 ];
 

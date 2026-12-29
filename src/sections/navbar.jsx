@@ -1,14 +1,13 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import SoundToggle from "../components/SoundToggle";
-import { playSound } from "../lib/sound";
+import { scrollToId } from "../scroll";
 
 const links = [
   { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
   { id: "certifications", label: "Certifications" },
+  { id: "experience", label: "Day job" },
   { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];
@@ -36,19 +35,18 @@ const MENU_CLOSE_MS = 250;
 function goTo(event, id, delay) {
   event.preventDefault();
   window.history.pushState(null, "", `#${id}`);
-  setTimeout(() => document.getElementById(id)?.scrollIntoView(), delay);
+  setTimeout(() => scrollToId(id), delay);
 }
 
 const Navigation = ({ active, onNavigate }) => (
   <ul className="flex flex-col items-center gap-1 md:flex-row md:gap-5">
     {links.map(({ id, label }) => (
-      <li key={id} className="relative py-2">
+      <li key={id} className="relative py-2 whitespace-nowrap">
         <a
           href={`#${id}`}
           aria-current={active === id ? "location" : undefined}
           onClick={(event) => {
             goTo(event, id, onNavigate ? MENU_CLOSE_MS + 50 : 0);
-            playSound("select");
             onNavigate?.();
           }}
           className={`text-lg transition-colors hover:text-white md:text-base ${
@@ -82,7 +80,6 @@ const Navbar = () => {
             <nav className="hidden md:flex" aria-label="Main">
               <Navigation active={active} />
             </nav>
-            <SoundToggle />
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}

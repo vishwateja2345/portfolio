@@ -21,20 +21,19 @@ const About = () => {
         {/* Grid 1 */}
         <div className="flex items-end grid-default-color grid-1">
           <img
-            src="assets/coding-pov.webp"
-            className="absolute scale-[1.75] -right-[5rem] -top-[1rem] md:scale-[3] md:left-50 md:inset-y-10 lg:scale-[2.5]"
+            src="/assets/scenes/coding.webp"
+            className="absolute inset-0 size-full object-cover"
             loading="lazy"
             decoding="async"
-            alt="Coding POV"
+            alt=""
           />
           <div className="z-10">
-            <p className="headtext">Backend, distributed systems and AI agents</p>
+            <p className="headtext">Hi, I&apos;m Vishwa Teja</p>
             <p className="subtext">
-              I&apos;m a software engineer who builds backend systems and AI agents in Python, Rust, Java and Go: from a
-              time-series database to RAG assistants and MCP servers.
+              I like building the parts you don&apos;t see: databases, backends and AI agents that get real work done.
             </p>
           </div>
-          <div className="absolute inset-x-0 pointer-events-none -bottom-4 h-1/2 sm:h-1/3 bg-gradient-to-t from-indigo" />
+          <div className="absolute inset-x-0 pointer-events-none -bottom-4 h-3/4 bg-gradient-to-t from-primary via-primary/70" />
         </div>
         {/* Grid 2 */}
         <div className="grid-default-color grid-2">
@@ -42,60 +41,40 @@ const About = () => {
             ref={grid2Container}
             className="flex items-center justify-center w-full h-full"
           >
-            <p className="flex items-end text-5xl text-gray-500">
-              CODE IS CRAFT
-            </p>
+            <p className="text-3xl text-gray-500 md:text-5xl">CODE IS CRAFT</p>
             <Card
-              style={{ rotate: "-20deg", top: "20%", left: "18%" }}
-              image="assets/logos/react.svg"
+              style={{ rotate: "-8deg", top: "8%", left: "5%" }}
+              image="/assets/logos/spring.svg"
               containerRef={grid2Container}
             />
             <Card
-              style={{ rotate: "15deg", top: "55%", left: "40%" }}
-              image="assets/logos/python.svg"
+              style={{ rotate: "12deg", top: "12%", left: "25%" }}
+              image="/assets/logos/react.svg"
               containerRef={grid2Container}
             />
             <Card
               className="invert"
-              style={{ rotate: "65deg", bottom: "30%", left: "68%" }}
-              image="assets/logos/rust.svg"
+              style={{ rotate: "10deg", top: "10%", left: "84%" }}
+              image="/assets/logos/rust.svg"
               containerRef={grid2Container}
             />
             <Card
-              style={{ rotate: "-45deg", top: "5%", left: "8%" }}
-              image="assets/logos/spring.svg"
+              style={{ rotate: "8deg", top: "66%", left: "5%" }}
+              image="/assets/logos/postgresql.svg"
               containerRef={grid2Container}
             />
             <Card
-              style={{ rotate: "20deg", top: "10%", left: "38%" }}
-              text="MCP + A2A"
+              style={{ rotate: "-10deg", top: "70%", left: "24%" }}
+              image="/assets/logos/python.svg"
               containerRef={grid2Container}
             />
             <Card
-              style={{ rotate: "-10deg", top: "62%", left: "8%" }}
-              text="ServiceNow"
+              style={{ rotate: "-8deg", top: "66%", left: "84%" }}
+              image="/assets/logos/azure.svg"
               containerRef={grid2Container}
             />
-            <Card
-              style={{ rotate: "30deg", top: "70%", left: "70%" }}
-              image="assets/logos/azure.svg"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "-25deg", top: "72%", left: "25%" }}
-              image="assets/logos/git.svg"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "90deg", bottom: "28%", left: "74%" }}
-              image="assets/logos/docker.svg"
-              containerRef={grid2Container}
-            />
-            <Card
-              style={{ rotate: "-45deg", top: "45%", left: "4%" }}
-              image="assets/logos/postgresql.svg"
-              containerRef={grid2Container}
-            />
+            <Card style={{ rotate: "6deg", top: "9%", left: "47%" }} text="MCP + A2A" containerRef={grid2Container} />
+            <Card style={{ rotate: "-6deg", top: "68%", left: "46%" }} text="ServiceNow" containerRef={grid2Container} />
           </div>
         </div>
         {/* Grid 3 — Globe lazy loaded */}
@@ -144,8 +123,7 @@ const About = () => {
           <div className="z-10 w-[50%]">
             <p className="headtext">Tech Stack</p>
             <p className="subtext">
-              Rust, Python, Java, Go and TypeScript, with FastAPI, Spring Boot, PostgreSQL, Redis, Kafka, Docker, AWS and
-              Azure.
+              The tools I reach for most.
             </p>
           </div>
           <div className="absolute inset-y-0 md:inset-y-9 w-full h-full start-[50%] md:scale-125">

@@ -2,15 +2,17 @@ import { lazy, useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
 import Navbar from "./sections/navbar";
 import Hero from "./sections/Hero";
+import Starfield from "./components/Starfield";
+import { startSmoothScroll } from "./scroll";
 import LazySection from "./components/LazySection";
 import DeferredSection from "./components/DeferredSection";
 
 // Code-split below-fold sections. The wrapper carries the anchor id so nav links work before a section mounts.
 const sections = [
   { id: "about", minHeight: "100vh", Section: lazy(() => import("./sections/About")) },
-  { id: "experience", minHeight: "100vh", Section: lazy(() => import("./sections/Experience")) },
   { id: "work", minHeight: "100vh", Section: lazy(() => import("./sections/Projects")) },
   { id: "certifications", minHeight: "100vh", Section: lazy(() => import("./sections/Certifications")) },
+  { id: "experience", minHeight: "100vh", Section: lazy(() => import("./sections/Experience")) },
   { id: "achievements", minHeight: "50vh", Section: lazy(() => import("./sections/Achievements")) },
   { id: "contact", minHeight: "50vh", Section: lazy(() => import("./sections/Contact")) },
   { id: "footer", minHeight: "4rem", Section: lazy(() => import("./sections/Footer")) },
@@ -24,8 +26,11 @@ const App = () => {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(startSmoothScroll, []);
+
   return (
     <MotionConfig reducedMotion="user">
+      <Starfield />
       <Navbar />
       <main className="container mx-auto max-w-7xl">
         <Hero />
