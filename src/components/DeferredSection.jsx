@@ -1,18 +1,18 @@
-import React from "react";
+/* eslint-disable react/prop-types */
 import { useInView } from "../hooks/useInView";
-import LazySection from "../components/LazySection";
 
 /**
  * Deferred section wrapper.
  * Does NOT mount children until the sentinel enters the viewport.
  * Combines IntersectionObserver + React.lazy for true deferred loading.
  */
-const DeferredSection = ({ children, minHeight = "50vh", rootMargin = "300px" }) => {
+const DeferredSection = ({ children, id, force = false, minHeight = "50vh", rootMargin = "300px" }) => {
   const [ref, isInView] = useInView({ rootMargin, triggerOnce: true });
+  const mounted = isInView || force;
 
   return (
-    <div ref={ref} style={{ minHeight: isInView ? "auto" : minHeight }}>
-      {isInView ? children : null}
+    <div id={id} ref={ref} style={{ minHeight: mounted ? "auto" : minHeight }}>
+      {mounted ? children : null}
     </div>
   );
 };

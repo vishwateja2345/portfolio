@@ -1,40 +1,43 @@
-import React, { lazy } from "react";
+import { lazy, useEffect, useState } from "react";
+import { MotionConfig } from "motion/react";
 import Navbar from "./sections/navbar";
 import Hero from "./sections/Hero";
 import LazySection from "./components/LazySection";
 import DeferredSection from "./components/DeferredSection";
 
-// Code-split below-fold sections — only loaded when scrolled near
-const About = lazy(() => import("./sections/About"));
-const Projects = lazy(() => import("./sections/Projects"));
-const Footer = lazy(() => import("./sections/Footer"));
+// Code-split below-fold sections. The wrapper carries the anchor id so nav links work before a section mounts.
+const sections = [
+  { id: "about", minHeight: "100vh", Section: lazy(() => import("./sections/About")) },
+  { id: "experience", minHeight: "100vh", Section: lazy(() => import("./sections/Experience")) },
+  { id: "work", minHeight: "100vh", Section: lazy(() => import("./sections/Projects")) },
+  { id: "certifications", minHeight: "100vh", Section: lazy(() => import("./sections/Certifications")) },
+  { id: "achievements", minHeight: "50vh", Section: lazy(() => import("./sections/Achievements")) },
+  { id: "contact", minHeight: "50vh", Section: lazy(() => import("./sections/Contact")) },
+  { id: "footer", minHeight: "4rem", Section: lazy(() => import("./sections/Footer")) },
+];
 
 const App = () => {
+  // Mount everything shortly after load, so jumping to a section does not shift as others appear above it.
+  const [mountAll, setMountAll] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setMountAll(true), window.location.hash ? 0 : 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div className="container mx-auto max-w-7xl">
-      {/* Critical above-fold — loaded immediately */}
+    <MotionConfig reducedMotion="user">
       <Navbar />
-      <Hero />
-
-      {/* Below-fold sections — deferred until scroll + code-split */}
-      <DeferredSection minHeight="100vh" rootMargin="400px">
-        <LazySection minHeight="100vh">
-          <About />
-        </LazySection>
-      </DeferredSection>
-
-      <DeferredSection minHeight="80vh" rootMargin="300px">
-        <LazySection minHeight="80vh">
-          <Projects />
-        </LazySection>
-      </DeferredSection>
-
-      <DeferredSection minHeight="4rem" rootMargin="200px">
-        <LazySection minHeight="4rem">
-          <Footer />
-        </LazySection>
-      </DeferredSection>
-    </div>
+      <main className="container mx-auto max-w-7xl">
+        <Hero />
+        {sections.map(({ id, minHeight, Section }) => (
+          <DeferredSection key={id} id={id} minHeight={minHeight} force={mountAll}>
+            <LazySection minHeight={minHeight}>
+              <Section />
+            </LazySection>
+          </DeferredSection>
+        ))}
+      </main>
+    </MotionConfig>
   );
 };
 

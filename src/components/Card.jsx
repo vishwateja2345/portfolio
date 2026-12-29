@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
-const Card = ({ style, text, image, containerRef }) => {
+const Card = ({ style, text, image, containerRef, className = "" }) => {
   return image && !text ? (
     <motion.img
-      className="absolute w-15 cursor-grab"
+      className={`absolute w-15 cursor-grab ${className}`}
       src={image}
       style={style}
       whileHover={{ scale: 1.05 }}

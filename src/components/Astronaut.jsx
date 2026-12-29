@@ -23,11 +23,12 @@ export function Astronaut(props) {
     }
   }, [actions, animations]);
 
-  const yPosition = useMotionValue(5);
+  const restY = props.position?.[1] ?? -1;
+  const yPosition = useMotionValue(props.still ? restY : 5);
   const ySpring = useSpring(yPosition, { damping: 30 });
   useEffect(() => {
-    ySpring.set(-1);
-  }, [ySpring]);
+    ySpring.set(restY);
+  }, [ySpring, restY]);
   useFrame(() => {
     group.current.position.y = ySpring.get();
   });

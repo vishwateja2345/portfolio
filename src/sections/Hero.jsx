@@ -1,48 +1,30 @@
-import { Canvas, useFrame } from "@react-three/fiber";
+import { lazy, Suspense } from "react";
+import { useReducedMotion } from "motion/react";
 import HeroText from "../components/HeroText";
 import ParallaxBackground from "../components/parallaxBackground";
-import { Astronaut } from "../components/Astronaut";
-import { Float } from "@react-three/drei";
-import { useMediaQuery } from "react-responsive";
-import { easing } from "maath";
-import { Suspense } from "react";
-import Loader from "../components/Loader";
+import { useInView } from "../hooks/useInView";
+
+// three.js is most of the bundle, so the text and background paint before it loads.
+const HeroScene = lazy(() => import("../components/HeroScene"));
 
 const Hero = () => {
-  const isMobile = useMediaQuery({ maxWidth: 853 });
+  const [ref, visible] = useInView({ rootMargin: "0px", triggerOnce: false });
+  const reduced = useReducedMotion();
   return (
-    <section className="flex items-start justify-center min-h-screen overflow-hidden md:items-start md:justify-start c-space">
+    <section
+      id="home"
+      ref={ref}
+      className="flex min-h-screen items-start justify-center overflow-hidden md:justify-start c-space"
+    >
       <HeroText />
       <ParallaxBackground />
-      <figure
-        className="absolute inset-0"
-        style={{ width: "100vw", height: "100vh" }}
-      >
-        <Canvas camera={{ position: [0, 1, 3] }}>
-          <Suspense fallback={<Loader />}>
-            <Float>
-              <Astronaut
-                scale={isMobile && 0.23}
-                position={isMobile && [0, -1.5, 0]}
-              />
-            </Float>
-            <Rig />
-          </Suspense>
-        </Canvas>
+      <figure className="absolute inset-0" style={{ width: "100vw", height: "100vh" }} aria-hidden="true">
+        <Suspense fallback={null}>
+          <HeroScene still={reduced} paused={reduced || !visible} />
+        </Suspense>
       </figure>
     </section>
   );
 };
-
-function Rig() {
-  return useFrame((state, delta) => {
-    easing.damp3(
-      state.camera.position,
-      [state.mouse.x / 10, 1 + state.mouse.y / 10, 3],
-      0.5,
-      delta
-    );
-  });
-}
 
 export default Hero;

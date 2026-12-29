@@ -1,4 +1,4 @@
-import { useRef, lazy, Suspense, memo } from "react";
+import { useRef, lazy, Suspense } from "react";
 import Card from "../components/Card";
 import CopyEmailButton from "../components/CopyEmailButton";
 import { mySocials } from "../constants";
@@ -15,27 +15,26 @@ const About = () => {
   const [globeRef, globeInView] = useInView({ rootMargin: "100px" });
 
   return (
-    <section className="c-space section-spacing" id="about">
+    <section className="c-space section-spacing">
       <h2 className="text-heading">About Me</h2>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:auto-rows-[18rem] mt-12">
         {/* Grid 1 */}
         <div className="flex items-end grid-default-color grid-1">
           <img
-            src="assets/coding-pov.png"
+            src="assets/coding-pov.webp"
             className="absolute scale-[1.75] -right-[5rem] -top-[1rem] md:scale-[3] md:left-50 md:inset-y-10 lg:scale-[2.5]"
             loading="lazy"
             decoding="async"
             alt="Coding POV"
           />
           <div className="z-10">
-            <p className="headtext">Hi, I'm Vishwa Teja</p>
+            <p className="headtext">Backend, distributed systems and AI agents</p>
             <p className="subtext">
-              Passionate software developer skilled in web development and machine learning.
-              I design efficient solutions, improve system performance, and enjoy contributing
-              to innovative, high‑impact projects.
+              I&apos;m a software engineer who builds backend systems and AI agents in Python, Rust, Java and Go: from a
+              time-series database to RAG assistants and MCP servers.
             </p>
           </div>
-          <div className="absolute inset-x-0 pointer-evets-none -bottom-4 h-1/2 sm:h-1/3 bg-gradient-to-t from-indigo" />
+          <div className="absolute inset-x-0 pointer-events-none -bottom-4 h-1/2 sm:h-1/3 bg-gradient-to-t from-indigo" />
         </div>
         {/* Grid 2 */}
         <div className="grid-default-color grid-2">
@@ -46,7 +45,6 @@ const About = () => {
             <p className="flex items-end text-5xl text-gray-500">
               CODE IS CRAFT
             </p>
-            {/* Work tech: React, JS, Tailwind, Three.js */}
             <Card
               style={{ rotate: "-20deg", top: "20%", left: "18%" }}
               image="assets/logos/react.svg"
@@ -54,28 +52,28 @@ const About = () => {
             />
             <Card
               style={{ rotate: "15deg", top: "55%", left: "40%" }}
-              image="assets/logos/javascript.svg"
+              image="assets/logos/python.svg"
               containerRef={grid2Container}
             />
             <Card
+              className="invert"
               style={{ rotate: "65deg", bottom: "30%", left: "68%" }}
-              image="assets/logos/tailwindcss.svg"
+              image="assets/logos/rust.svg"
               containerRef={grid2Container}
             />
             <Card
               style={{ rotate: "-45deg", top: "5%", left: "8%" }}
-              image="assets/logos/threejs.svg"
+              image="assets/logos/spring.svg"
               containerRef={grid2Container}
             />
-            {/* Data/Cloud & tools */}
             <Card
               style={{ rotate: "20deg", top: "10%", left: "38%" }}
-              text="Pandas"
+              text="MCP + A2A"
               containerRef={grid2Container}
             />
             <Card
               style={{ rotate: "-10deg", top: "62%", left: "8%" }}
-              text="TensorFlow"
+              text="ServiceNow"
               containerRef={grid2Container}
             />
             <Card
@@ -90,12 +88,12 @@ const About = () => {
             />
             <Card
               style={{ rotate: "90deg", bottom: "28%", left: "74%" }}
-              image="assets/logos/github.svg"
+              image="assets/logos/docker.svg"
               containerRef={grid2Container}
             />
             <Card
               style={{ rotate: "-45deg", top: "45%", left: "4%" }}
-              image="assets/logos/microsoftsqlserver.svg"
+              image="assets/logos/postgresql.svg"
               containerRef={grid2Container}
             />
           </div>
@@ -133,7 +131,7 @@ const About = () => {
                     rel="noreferrer"
                     className="flex items-center gap-2 px-3 py-2 transition-colors border rounded-md border-white/10 hover:bg-white/10"
                   >
-                    <img src={s.icon} className="w-5 h-5" alt={s.name} loading="lazy" width={20} height={20} />
+                    <img src={s.icon} className={`w-5 h-5 ${s.name === "GitHub" ? "invert" : ""}`} alt={s.name} loading="lazy" width={20} height={20} />
                     <span className="text-sm">{s.name}</span>
                   </a>
                 ))}
@@ -144,10 +142,10 @@ const About = () => {
         {/* Grid 5 */}
         <div className="grid-default-color grid-5">
           <div className="z-10 w-[50%]">
-            <p className="headText">Tech Stack</p>
+            <p className="headtext">Tech Stack</p>
             <p className="subtext">
-              I specialize in a variety of languages, frameworks, and tools that
-              allow me to build robust and scalable applications.
+              Rust, Python, Java, Go and TypeScript, with FastAPI, Spring Boot, PostgreSQL, Redis, Kafka, Docker, AWS and
+              Azure.
             </p>
           </div>
           <div className="absolute inset-y-0 md:inset-y-9 w-full h-full start-[50%] md:scale-125">
