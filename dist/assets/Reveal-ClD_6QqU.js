@@ -1,0 +1,1 @@
+import{j as a,m as e}from"./index-DYsgPzUn.js";const r=({children:i,delay:t=0,className:o})=>a.jsx(e.div,{className:o,initial:{opacity:0,y:32},whileInView:{opacity:1,y:0},viewport:{once:!0,margin:"-60px"},transition:{duration:.6,delay:t,ease:[.22,1,.36,1]},children:i});export{r as R};
